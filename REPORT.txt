@@ -83,7 +83,7 @@ https://github.com/Septicuss/hy-csb-project/blob/ed161c4d0312abeb3a46c7d2722ebed
 https://github.com/Septicuss/hy-csb-project/blob/ed161c4d0312abeb3a46c7d2722ebed070ab1f86/src/index.tsx#L49
 
 Description:
-Flaw 5 is Mishandling of Exceptional Conditions. In the examples, the flaw is that the server at no
+Flaw 5 is a Security Misconfiguration. In the examples, the flaw is that the server at no
 point defines the size of the largest accepted payload and does not reject payloads that are too large.
 This means that an attacker could overwhelm the server at any endpoint, that, for example reads form data.
 An attacker could use this to send or stream a payload in the size of gigabytes, which the backend

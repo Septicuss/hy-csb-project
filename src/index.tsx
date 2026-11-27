@@ -2,7 +2,7 @@ import {serve} from '@hono/node-server'
 import type {Context} from 'hono'
 import {Hono} from 'hono'
 import {type SessionEnv, useSession} from "@hono/session"
-// FLAW 5 (A10) (1/2):
+// FLAW 5 (A02) (1/2):
 // import {bodyLimit} from 'hono/body-limit'
 import {createMiddleware} from 'hono/factory'
 import {
@@ -46,7 +46,7 @@ const authMiddleware = createMiddleware<AppEnv>(async (c, next) => {
 })
 
 const app = new Hono<AppEnv>()
-    // FLAW 5 (A10) (2/2):
+    // FLAW 5 (A02) (2/2):
     // .use(bodyLimit({
     //      maxSize: 10 * 1024,
     //      onError: (c) => c.text('Size too big', 413)

@@ -24,4 +24,4 @@ Uses OWASP 2025 top 10 list:
 2. [A05 Injection](https://top10.owasp.org/2025/A05_2025-Injection/)
 3. [A07 Authentication failures](https://top10.owasp.org/2025/A07_2025-Authentication_Failures/)
 4. [A09 Security Logging & Alerting Failures](https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/)
-5. [A10 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)
+5. [A02 Security Misconfiguration](https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/)
