@@ -2,6 +2,8 @@ import {serve} from '@hono/node-server'
 import type {Context} from 'hono'
 import {Hono} from 'hono'
 import {type SessionEnv, useSession} from "@hono/session"
+// FLAW 5 (A10) (1/2):
+// import {bodyLimit} from 'hono/body-limit'
 import {createMiddleware} from 'hono/factory'
 import {
     createNote,
@@ -44,6 +46,11 @@ const authMiddleware = createMiddleware<AppEnv>(async (c, next) => {
 })
 
 const app = new Hono<AppEnv>()
+    // FLAW 5 (A10) (2/2):
+    // .use(bodyLimit({
+    //      maxSize: 10 * 1024,
+    //      onError: (c) => c.text('Size too big', 413)
+    //  }))
     .use(useSession<AppSessionData>({
         secret: "lol",
         duration: {absolute: 3600}
@@ -72,10 +79,9 @@ app.get('/', authMiddleware, (c) => c.html(<HomePage user={c.var.user}/>))
 app.get('/note/:id', authMiddleware, async (c) => {
     const note = await getNote(Number(c.req.param('id')))
 
-    // FLAW 5 (A10):
-    // if (!note) {
-    //    return c.html(<NotFoundPage/>)
-    // }
+    if (!note) {
+        return c.html(<NotFoundPage/>)
+    }
 
     if (!canAccess(c.var.user, note)) {
         return c.html(<NoPermissionPage/>)
