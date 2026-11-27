@@ -5,7 +5,7 @@ all the same installation instructions apply here.
 ---
 
 FLAW 1:
-https://github.com/Septicuss/hy-csb-project/blob/5e3ca6befbd7f3a0725ae47688710c928741e7c5/src/index.tsx#L62
+https://github.com/Septicuss/hy-csb-project/blob/5d3dec98bc256b0be240f95f360da656d7991c0d/src/index.tsx#L69
 
 Description:
 Flaw 1 is Broken Access Control.
@@ -25,7 +25,7 @@ redirect the user back to homepage or show a "no permission" page.
 ---
 
 FLAW 2:
-https://github.com/Septicuss/hy-csb-project/blob/5e3ca6befbd7f3a0725ae47688710c928741e7c5/src/components.tsx#L38
+https://github.com/Septicuss/hy-csb-project/blob/5d3dec98bc256b0be240f95f360da656d7991c0d/src/components.tsx#L38
 
 Description:
 Flaw 2 is Injection. Users have control over text in the note. When saved, the text is sent to the
@@ -42,7 +42,7 @@ to prevent them from being rendered as HTML (just as any decent templating libra
 ---
 
 FLAW 3:
-https://github.com/Septicuss/hy-csb-project/blob/5e3ca6befbd7f3a0725ae47688710c928741e7c5/src/index.tsx#L157
+https://github.com/Septicuss/hy-csb-project/blob/5d3dec98bc256b0be240f95f360da656d7991c0d/src/index.tsx#L163
 
 Description:
 Flaw 3 is Authentication Failures. We pretend that someone who wrote this app forgot to properly check
@@ -60,7 +60,7 @@ and comparing later login attempts against that hash :P.
 ---
 
 FLAW 4:
-https://github.com/Septicuss/hy-csb-project/blob/5e3ca6befbd7f3a0725ae47688710c928741e7c5/src/index.tsx#L160
+https://github.com/Septicuss/hy-csb-project/blob/5d3dec98bc256b0be240f95f360da656d7991c0d/src/index.tsx#L166
 
 Description:
 Flaw 4 is Security Logging & Alerting Failures. The flaw relates to logging and observability. A malicious
@@ -79,7 +79,7 @@ cooldown system for that account or entire client.
 ---
 
 FLAW 5:
-https://github.com/Septicuss/hy-csb-project/blob/54df2e96ab0f182268818affcc7ea17a382901f4/src/index.tsx#L49
+https://github.com/Septicuss/hy-csb-project/blob/5d3dec98bc256b0be240f95f360da656d7991c0d/src/index.tsx#L49
 
 Description:
 Flaw 5 is a Security Misconfiguration. In the examples, the flaw is that the server at no
