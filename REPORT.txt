@@ -79,16 +79,19 @@ cooldown system for that account or entire client.
 ---
 
 FLAW 5:
-https://github.com/Septicuss/hy-csb-project/blob/5e3ca6befbd7f3a0725ae47688710c928741e7c5/src/index.tsx#L75
+https://github.com/Septicuss/hy-csb-project/blob/ed161c4d0312abeb3a46c7d2722ebed070ab1f86/src/index.tsx#L5
+https://github.com/Septicuss/hy-csb-project/blob/ed161c4d0312abeb3a46c7d2722ebed070ab1f86/src/index.tsx#L49
 
 Description:
-Flaw 5 is Mishandling of Exceptional Conditions. This flaw is an unhandled edge-case in the application,
-which results in 1) the client seeing an "Internal Server Error" message 2) the server having a stacktrace
-error log. In a worse scenario, the error could result in the crash of the application. The edge-case is
-a user navigating to a note ID which doesn't exist. By spamming this error, a malicious actor could also
-spam the logs of the app with errors.
+Flaw 5 is Mishandling of Exceptional Conditions. In the examples, the flaw is that the server at no
+point defines the size of the largest accepted payload and does not reject payloads that are too large.
+This means that an attacker could overwhelm the server at any endpoint, that, for example reads form data.
+An attacker could use this to send or stream a payload in the size of gigabytes, which the backend
+would have to read into its buffer. In my testing, setting the max heap of a Node server to 512mb and sending
+a 1GB payload makes the process freeze and crash. If the application was hosted on a cheap worker, this
+would effectively crash the service and deny access to it.
 
 Fix:
-The fix is to introduce a simple check to see if a note exists. If it doesn't, return a 404 page or redirect
-the user elsewhere. This error is very specific and based on business logic (fetching the note from DB and
-handling a null case), however it is sometimes easy to overlook in early stages of the apps development.
+This flaw is fixed by adding a Hono provided middleware bodyLimit. In the project, we set the maximum request
+size to 10kb, which should be enough for the purposes of this note app. Once the middleware is in place, a
+similar attack would see status 413 and cancel the request.
